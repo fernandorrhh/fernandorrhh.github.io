@@ -1526,3 +1526,190 @@ html{
   .v3 .btn:hover,.v3 .svc-card:hover,.v3 .op-card:hover,.v3 .guide-step:hover{ transform:none; }
   .srv-grid:hover .srv-tile:not(:hover){ opacity:1; }
 }
+
+/* ===========================================================================
+   v4.2 — corrección móvil tras las capturas de Fer (17-12-2026)
+   Causa del menú roto: la regla de escritorio .v3 .nav-links{position:relative}
+   de v4.1 va después del bloque desplegable y, con la misma especificidad,
+   pisaba el position:absolute. El desplegable volvía al flujo de la barra
+   (flex), la barra crecía hasta la altura del menú, logo y «Cerrar» quedaban
+   centrados a media altura y los enlaces en una columna estrecha a la derecha.
+   Aquí el desplegable se redefine al final, con más especificidad, y la
+   escala móvil del hero y del resto de páginas se equilibra.
+   =========================================================================== */
+
+/* --- Menú desplegable (tableta y móvil): panel bajo la barra --- */
+@media (max-width:1180px){
+  .v3 .site-head{ top:8px; padding-inline:12px; }
+  .v3 .nav{
+    position:relative; min-height:60px;
+    padding:8px 8px 8px 16px; gap:12px; border-radius:16px;
+  }
+  .v3 .brand img{ height:32px; }
+  .v3 .menu-toggle{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:76px; min-height:48px; padding:0 16px;
+    border-radius:10px; font-size:1rem;
+  }
+  .v3 .menu-toggle:active{ background:var(--paper-2); }
+  /* Especificidad mayor que la regla de escritorio: el panel sale del flujo */
+  .v3 .nav .nav-links{
+    position:absolute; top:calc(100% + 8px); left:0; right:0;
+    display:flex; flex-direction:column; align-items:stretch; gap:4px;
+    width:auto; max-height:calc(100dvh - 92px); overflow-y:auto;
+    overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    padding:12px; background:#ffffff; border:1px solid var(--paper-3);
+    border-radius:16px; box-shadow:0 24px 48px -24px rgba(26,26,26,.45);
+    z-index:60; transform-origin:50% 0;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:translateY(-8px) scale(.985);
+    transition:opacity 260ms var(--ease-out), transform 340ms var(--ease-soft),
+      visibility 0s linear 340ms;
+  }
+  .v3 .nav .nav-links.is-open{
+    opacity:1; visibility:visible; pointer-events:auto; transform:none;
+    transition:opacity 260ms var(--ease-out), transform 340ms var(--ease-soft);
+  }
+  .v3 .nav .nav-links a:not(.btn){
+    display:flex; align-items:center; width:100%; min-height:52px;
+    padding:0 16px; border-radius:10px;
+    font-size:1.0625rem; line-height:1.2; white-space:nowrap;
+    opacity:0; transform:translateY(6px);
+    transition:opacity 300ms var(--ease-out), transform 380ms var(--ease-soft),
+      background-color 180ms ease;
+  }
+  .v3 .nav .nav-links.is-open a:not(.btn){ opacity:1; transform:none; }
+  .v3 .nav .nav-links.is-open a:nth-child(2){ transition-delay:20ms; }
+  .v3 .nav .nav-links.is-open a:nth-child(3){ transition-delay:40ms; }
+  .v3 .nav .nav-links.is-open a:nth-child(4){ transition-delay:60ms; }
+  .v3 .nav .nav-links.is-open a:nth-child(5){ transition-delay:80ms; }
+  .v3 .nav .nav-links.is-open a:nth-child(6){ transition-delay:100ms; }
+  .v3 .nav .nav-links.is-open a:nth-child(7){ transition-delay:120ms; }
+  .v3 .nav .nav-links a:not(.btn):active{ background:var(--paper-2); }
+  .v3 .nav .nav-links a[aria-current="page"]{ background:var(--paper-2); }
+  /* En el desplegable no se monta nada del menú de escritorio */
+  .v3 .nav .nav-hl{ display:none; }
+  .v3 .nav .nav-links a:not(.btn) .roll{
+    height:auto; line-height:inherit; overflow:visible; white-space:nowrap;
+  }
+  .v3 .nav .nav-links a:not(.btn) .roll > span{ transform:none; }
+  .v3 .nav .nav-links a:not(.btn) .roll > span + span{ display:none; }
+  .v3 .nav .nav-links .btn-sm{
+    width:100%; min-height:52px; margin-top:8px; padding:0 20px;
+    justify-content:center; white-space:nowrap; font-size:1rem;
+  }
+  /* Con el menú abierto, la página de detrás no se desplaza */
+  body.v3:has(.nav-links.is-open){ overflow:hidden; }
+}
+
+/* --- Escala y espaciados de móvil --- */
+@media (max-width:700px){
+  .v3{ --section:3rem; --gutter:20px; }
+  .v3 .band{ padding-block:3rem; }
+  .v3 .band-tight{ padding-block:2.5rem; }
+  .v3 .title{ font-size:clamp(1.625rem,7.2vw,1.875rem); line-height:1.1; }
+  .v3 .display{ font-size:clamp(2rem,9.5vw,2.5rem); line-height:1.04; }
+  .statement{ padding-block:2.75rem; }
+  .statement-text{ font-size:1.5rem; line-height:1.18; max-width:24ch; }
+  .v3 .lead{ font-size:1.0625rem; line-height:1.5; }
+  .v3 .body-lg{ font-size:1.0625rem; line-height:1.55; }
+  .v3 .btn{ min-height:52px; padding:14px 20px; font-size:1rem; }
+  .v3 .btn-row{ gap:8px 12px; }
+  .v3 .btn-text{ min-height:48px; padding-inline:4px; }
+  .v3 .u-mt8{ margin-top:32px !important; }
+  .v3 .u-mt7{ margin-top:28px !important; }
+  .v3 .u-mt6{ margin-top:24px !important; }
+
+  /* Hero de Inicio: titular grande pero proporcionado y bloques juntos */
+  .v3 .hero{ padding-top:28px; padding-bottom:40px; }
+  .v3 .hero-title{
+    font-size:clamp(2.25rem,10.8vw,2.75rem); line-height:1.03;
+    max-width:13ch; text-wrap:wrap; overflow-wrap:break-word;
+  }
+  .v3 .h1-tema{ margin-top:12px; font-size:1rem; line-height:1.3; }
+  .v3 .hero .grid{ margin-top:24px; row-gap:32px; }
+  .v3 .hero .lead{ margin-bottom:20px; max-width:34ch; }
+  .v3 .hero .btn-row .btn{ width:100%; }
+  .v3 .portrait{ aspect-ratio:4 / 3; }
+
+  /* Estadísticas compactas: etiqueta y explicación en la misma fila,
+     separadas por una línea, sin pantallas enteras de scroll */
+  .v3 .facts-stack{ display:grid; grid-template-columns:1fr; gap:0; margin-top:28px !important; }
+  .v3 .facts-stack .fact{
+    display:grid; grid-template-columns:minmax(92px,auto) 1fr;
+    gap:16px; align-items:baseline;
+    padding-block:14px; border-top:1px solid var(--paper-3);
+  }
+  .v3 .facts-stack .fact:last-child{ border-bottom:1px solid var(--paper-3); }
+  .v3 .facts-stack dt{ font-size:1.25rem; line-height:1.1; margin:0; white-space:nowrap; }
+  .v3 .facts-stack dd{ font-size:.9375rem; line-height:1.45; max-width:none; }
+
+  /* Servicios, opiniones, guías y pasos: listas compactas */
+  .v3 .svc-grid,.v3 .guide,.v3 .menu-sheet{ gap:28px; }
+  .v3 .svc-card,.v3 .guide-step,.v3 .menu-group,
+  .v3 .menu-group.tone-1,.v3 .menu-group.tone-2,.v3 .menu-group.tone-3{ padding-top:20px; }
+  .v3 .steps{ gap:24px; margin-top:28px !important; }
+  .v3 .steps li{ padding-top:20px; }
+  .v3 .op-list{ gap:20px; }
+  .v3 .op-card,.v3 .op-card.is-extra{ flex-basis:86%; padding-top:20px; }
+  .v3 .faq-item summary{ padding-block:20px; min-height:56px; }
+  .v3 .faq-item p{ padding-bottom:20px; }
+
+  /* Tarifas: precio visible, sin hover, detalle tocable */
+  .srv-bar{ gap:16px; margin-bottom:20px; }
+  .srv-filters{ gap:8px; }
+  .srv-chip{ min-height:44px; padding:0 16px; font-size:.9375rem; }
+  .srv-grid{ gap:12px; }
+  .srv-tile{ min-height:0; padding:20px; border-radius:16px; }
+  .srv-tile .srv-body{ margin-top:0; padding-top:0; }
+  .srv-title{ font-size:1.375rem; line-height:1.15; }
+  .srv-desc{ margin-top:8px; font-size:1rem; line-height:1.5; }
+  .srv-price-visible{ margin-top:16px; font-size:1.5rem; }
+  .srv-open{ display:inline-flex; align-items:center; min-height:44px; margin-top:4px; }
+  .srv-sheet{ width:calc(100% - 24px); }
+  .srv-panel{
+    grid-template-columns:1fr; gap:24px; padding:24px 20px;
+    max-height:calc(100dvh - 24px); border-radius:16px;
+  }
+  .srv-sheet-title{ font-size:1.625rem; }
+  .srv-sheet-desc{ font-size:1.0625rem; }
+  .srv-amount{ font-size:2.25rem; }
+  .srv-close{ width:48px; height:48px; top:12px; right:12px; }
+  .srv-actions{ gap:12px; }
+  .srv-actions .btn{ width:100%; }
+
+  /* Empresas: tareas y formulario tocables */
+  .v3 .task{ min-height:52px; }
+  .v3 .choice{ min-height:48px; }
+  .choice-row{ gap:8px 20px; }
+
+  /* Formularios y calculadoras */
+  .form{ gap:20px; }
+  input,select,textarea{ font-size:16px; min-height:52px; padding:12px 16px; }
+  textarea{ min-height:120px; }
+  .calc-form{ gap:16px; }
+  .calc-form .btn{ width:100%; justify-self:stretch; }
+  .result-grid{ gap:12px; }
+  .result{ padding:20px; }
+  .result-meta{ gap:8px 24px; margin-bottom:20px; }
+
+  /* Nómina de ejemplo sin desborde */
+  .v3 .payslip{ padding:16px; font-size:.8125rem; }
+  .payslip-head{ flex-wrap:wrap; gap:4px 16px; }
+  .payslip td{ padding-block:7px; }
+  .payslip-notes{ margin-top:20px; gap:12px; }
+
+  /* Pie compacto */
+  .v3 .site-foot{ padding-block:48px 32px; }
+  .foot-word{ font-size:2.75rem; margin-bottom:32px; }
+  .foot-cols{ gap:28px; }
+  .foot-col ul{ gap:4px; }
+  .foot-col a{ display:inline-flex; align-items:center; min-height:44px; }
+  .foot-base{ margin-top:36px; }
+}
+
+@media (max-width:1180px) and (prefers-reduced-motion:reduce){
+  .v3 .nav .nav-links,
+  .v3 .nav .nav-links a:not(.btn){ transition:none; transform:none; }
+  .v3 .nav .nav-links a:not(.btn){ opacity:1; }
+}
