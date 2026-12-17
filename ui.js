@@ -11,8 +11,8 @@
   root.classList.add('ui');
 
   /* Red de seguridad: si algo falla, a los 2,5 s todo queda visible */
-  var safety = setTimeout(function () {
-    document.querySelectorAll('[data-split]').forEach(function (el) { el.classList.add('is-in'); });
+  setTimeout(function () {
+    document.querySelectorAll('[data-split], [data-words]').forEach(function (el) { el.classList.add('is-in'); });
   }, 2500);
 
   /* ---------------------------------------------------------------
@@ -34,86 +34,33 @@
   }
 
   /* ---------------------------------------------------------------
-     Partir texto en palabras sin romper la accesibilidad:
-     el texto original queda en aria-label.
+     Entrada dinámica y legible: cada titular o declaración aparece
+     como bloque completo, con desplazamiento corto y una sola vez.
+     No se parte en palabras ni se desenfoca el texto.
      --------------------------------------------------------------- */
-  function split(el) {
-    var words = [];
-    var i = 0;
-    // aria-label solo vale en encabezados; en un párrafo se dejan las palabras legibles
-    var label = /^H[1-6]$/.test(el.tagName);
-    if (label) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    (function walk(node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-        if (child.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var s = document.createElement('span');
-            s.className = 'w';
-            if (label) s.setAttribute('aria-hidden', 'true');
-            s.style.setProperty('--i', i++);
-            s.textContent = part;
-            words.push(s);
-            frag.appendChild(s);
-          });
-          node.replaceChild(frag, child);
-        } else if (child.nodeType === 1) {
-          walk(child);
+  var reveal = document.querySelectorAll('[data-split], [data-words]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveal.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          rio.unobserve(entry.target);
         }
       });
-    })(el);
-    return words;
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+    reveal.forEach(function (el) { rio.observe(el); });
   }
 
-  // Título de portada: entra palabra a palabra
-  document.querySelectorAll('[data-split]').forEach(function (el) {
-    split(el);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); }); });
-  });
-
-  // Declaración: cada palabra se enciende según el avance del scroll
-  var statements = [];
-  document.querySelectorAll('[data-words]').forEach(function (el) {
-    statements.push({ el: el, words: split(el) });
-  });
-
-  /* ---------------------------------------------------------------
-     Bucle de scroll: declaración, tarjetas apiladas y cabecera
-     --------------------------------------------------------------- */
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.stack-card'));
+  /* Cabecera: solo marca si la página ya se ha desplazado */
   var ticking = false;
-
   function onScroll() {
-    var vh = window.innerHeight;
     document.body.classList.toggle('is-scrolled', window.scrollY > 40);
-
-    if (!reduce) {
-      statements.forEach(function (st) {
-        var r = st.el.getBoundingClientRect();
-        // 0 cuando el bloque entra por abajo, 1 cuando llega al tercio superior
-        var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.45)));
-        var lit = p * st.words.length;
-        st.words.forEach(function (w, i) {
-          w.style.setProperty('--p', Math.min(1, Math.max(0, lit - i)).toFixed(3));
-        });
-      });
-
-      cards.forEach(function (card, i) {
-        var next = cards[i + 1];
-        if (!next) { card.style.setProperty('--cover', 0); return; }
-        var a = card.getBoundingClientRect();
-        var b = next.getBoundingClientRect();
-        var cover = Math.min(1, Math.max(0, (a.bottom - b.top) / a.height));
-        card.style.setProperty('--cover', cover.toFixed(3));
-      });
-    }
     ticking = false;
   }
   function queue() { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }
   window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue);
   onScroll();
 
   /* ---------------------------------------------------------------
@@ -164,41 +111,7 @@
   });
 
   /* ---------------------------------------------------------------
-     Menú: píldora deslizante + relevo de texto al pasar el cursor
-     --------------------------------------------------------------- */
-  var links = document.querySelector('.v3 .nav-links');
-  if (links) {
-    var hl = document.createElement('span');
-    hl.className = 'nav-hl';
-    hl.setAttribute('aria-hidden', 'true');
-    links.insertBefore(hl, links.firstChild);
-    var items = links.querySelectorAll('a:not(.btn)');
-    items.forEach(function (a) {
-      var t = a.textContent.trim();
-      a.setAttribute('aria-label', t);
-      a.innerHTML = '<span class="roll" aria-hidden="true"><span>' + t + '</span><span>' + t + '</span></span>';
-    });
-    var current = links.querySelector('a[aria-current="page"]');
-    function moveTo(a, show) {
-      if (!a || window.matchMedia('(max-width: 640px)').matches) { hl.style.opacity = 0; return; }
-      hl.style.width = a.offsetWidth + 'px';
-      hl.style.transform = 'translateX(' + a.offsetLeft + 'px)';
-      hl.style.opacity = show ? 1 : 0;
-    }
-    // Arranca sobre la página actual, sin animación
-    hl.style.transition = 'none';
-    moveTo(current, !!current);
-    requestAnimationFrame(function () { hl.style.transition = ''; });
-    items.forEach(function (a) {
-      a.addEventListener('mouseenter', function () { moveTo(a, true); });
-      a.addEventListener('focus', function () { moveTo(a, true); });
-    });
-    links.addEventListener('mouseleave', function () { moveTo(current, !!current); });
-    window.addEventListener('resize', function () { moveTo(current, !!current); });
-  }
-
-  /* ---------------------------------------------------------------
-     Fotos en píldora: se abren al entrar en pantalla
+     Fotos: aparecen suavemente al entrar en pantalla
      --------------------------------------------------------------- */
   var pills = document.querySelectorAll('[data-pill]');
   if (pills.length) {

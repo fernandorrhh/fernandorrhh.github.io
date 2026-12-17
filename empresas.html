@@ -16,12 +16,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf8f3">
+<meta name="theme-color" content="#f7f7f4">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v=8">
-<link rel="stylesheet" href="ui.css?v=25">
+<link rel="stylesheet" href="ui.css?v=26">
 <script>
 /* Oculta el contenido solo si el script de animación va a llegar.
    Si main.js falla o tarda, a los 2 s se muestra todo igualmente. */
@@ -106,8 +106,9 @@
       <div class="nav-links" id="navLinks">
         <a href="index.html">Inicio</a>
         <a href="empresas.html" aria-current="page">Empresas</a>
-        <a href="servicios.html">Particulares</a>
+        <a href="servicios.html">Tarifas particulares</a>
         <a href="herramientas.html">Herramientas</a>
+        <a href="guias.html">Guías</a>
         <a href="sobre-mi.html">Sobre mí</a>
         <a href="contacto.html">Contacto</a>
         <a class="btn btn-sm" href="#presupuesto">Diagnóstico gratis</a>
@@ -131,7 +132,7 @@
       </div>
       <div class="btn-row u-mt6" data-rise style="--rise-delay:210ms">
         <a href="#presupuesto" class="btn">Pedir diagnóstico gratuito</a>
-        <a href="#tareas" class="btn btn-ghost">Ver qué incluye</a>
+        <a href="#tareas" class="btn-text">Ver qué incluye</a>
       </div>
     </div>
   </section>
@@ -190,39 +191,39 @@
         <div class="srv-bar">
           <div class="srv-filters" role="group" aria-label="Filtrar por tipo de servicio">
             <button type="button" class="srv-chip" data-filter="todos" aria-pressed="true">Todos</button>
-            <button type="button" class="srv-chip" data-filter="externo" aria-pressed="false"><i></i>RRHH externo</button>
-            <button type="button" class="srv-chip" data-filter="igualdad" aria-pressed="false"><i></i>Planes de igualdad (50 personas o más)</button>
+            <button type="button" class="srv-chip" data-filter="externo" aria-pressed="false">RRHH externo</button>
+            <button type="button" class="srv-chip" data-filter="igualdad" aria-pressed="false">Planes de igualdad (50 personas o más)</button>
           </div>
           <p class="srv-hint">
-            <span class="srv-hint-hover">Pasa el cursor por un servicio para ver de qué va. Ábrelo para ver el precio.</span>
-            <span class="srv-hint-touch">Toca un servicio para ver de qué va y cuánto cuesta.</span>
+            <span class="srv-hint-hover">Precio visible en cada servicio. Ábrelo solo si quieres el detalle.</span>
+            <span class="srv-hint-touch">Precio visible en cada servicio. Tócalo solo si quieres el detalle.</span>
           </p>
         </div>
 
         <ul class="srv-grid">
         <li class="srv-cell" data-rise style="--rise-delay:0ms"><button type="button" class="srv-tile" data-tone="paper" data-group="externo" data-price="desde 220 €/mes" aria-haspopup="dialog" aria-labelledby="t1" aria-describedby="d1">
-          <span class="srv-plus" aria-hidden="true"></span>
-          <span class="srv-body"><span class="srv-title" id="t1">Hasta 10 personas</span><span class="srv-desc" id="d1">Cuota mensual según plantilla y tiempo de respuesta. Sin permanencia: se deja con un mes de preaviso.</span></span>
+          <span class="srv-open" aria-hidden="true">Ver detalle</span>
+          <span class="srv-body"><span class="srv-title" id="t1">Hasta 10 personas</span><span class="srv-desc" id="d1">Cuota mensual según plantilla y tiempo de respuesta. Sin permanencia: se deja con un mes de preaviso.</span><span class="srv-price-visible">desde 220 €/mes</span><span class="srv-price-note">Precios sin IVA</span></span>
         </button></li>
 
         <li class="srv-cell" data-rise style="--rise-delay:70ms"><button type="button" class="srv-tile" data-tone="paper" data-group="externo" data-price="a medida" aria-haspopup="dialog" aria-labelledby="t2" aria-describedby="d2">
-          <span class="srv-plus" aria-hidden="true"></span>
-          <span class="srv-body"><span class="srv-title" id="t2">De 11 a 19 personas</span><span class="srv-desc" id="d2">Presupuesto cerrado tras el diagnóstico, según plantilla y carga de trabajo.</span></span>
+          <span class="srv-open" aria-hidden="true">Ver detalle</span>
+          <span class="srv-body"><span class="srv-title" id="t2">De 11 a 19 personas</span><span class="srv-desc" id="d2">Presupuesto cerrado tras el diagnóstico, según plantilla y carga de trabajo.</span><span class="srv-price-visible">a medida</span></span>
         </button></li>
 
         <li class="srv-cell" data-rise style="--rise-delay:140ms"><button type="button" class="srv-tile" data-tone="olive" data-group="igualdad" data-price="desde 400 €" aria-haspopup="dialog" aria-labelledby="t3" aria-describedby="d3">
-          <span class="srv-plus" aria-hidden="true"></span>
-          <span class="srv-body"><span class="srv-title" id="t3">Seguimiento anual del plan</span><span class="srv-desc" id="d3">Revisión de medidas e indicadores con la comisión de seguimiento.</span></span>
+          <span class="srv-open" aria-hidden="true">Ver detalle</span>
+          <span class="srv-body"><span class="srv-title" id="t3">Seguimiento anual del plan</span><span class="srv-desc" id="d3">Revisión de medidas e indicadores con la comisión de seguimiento.</span><span class="srv-price-visible">desde 400 €</span><span class="srv-price-note">Precios sin IVA</span></span>
         </button></li>
 
         <li class="srv-cell" data-rise style="--rise-delay:0ms"><button type="button" class="srv-tile" data-tone="olive" data-group="igualdad" data-price="desde 600 €" aria-haspopup="dialog" aria-labelledby="t4" aria-describedby="d4">
-          <span class="srv-plus" aria-hidden="true"></span>
-          <span class="srv-body"><span class="srv-title" id="t4">Auditoría retributiva</span><span class="srv-desc" id="d4">Valoración de puestos y análisis de la brecha salarial.</span></span>
+          <span class="srv-open" aria-hidden="true">Ver detalle</span>
+          <span class="srv-body"><span class="srv-title" id="t4">Auditoría retributiva</span><span class="srv-desc" id="d4">Valoración de puestos y análisis de la brecha salarial.</span><span class="srv-price-visible">desde 600 €</span><span class="srv-price-note">Precios sin IVA</span></span>
         </button></li>
 
         <li class="srv-cell" data-rise style="--rise-delay:70ms"><button type="button" class="srv-tile" data-tone="olive" data-group="igualdad" data-price="desde 1.200 €" aria-haspopup="dialog" aria-labelledby="t5" aria-describedby="d5">
-          <span class="srv-plus" aria-hidden="true"></span>
-          <span class="srv-body"><span class="srv-title" id="t5">Renovación del plan</span><span class="srv-desc" id="d5">Para planes que vencen o que no están actualizados.</span></span>
+          <span class="srv-open" aria-hidden="true">Ver detalle</span>
+          <span class="srv-body"><span class="srv-title" id="t5">Renovación del plan</span><span class="srv-desc" id="d5">Para planes que vencen o que no están actualizados.</span><span class="srv-price-visible">desde 1.200 €</span><span class="srv-price-note">Precios sin IVA</span></span>
         </button></li>
         </ul>
 
@@ -269,7 +270,7 @@
     <div class="wrap">
       <div class="grid">
         <div class="c-1-7">
-          <h2 class="title u-w13" id="h-form" data-rise>Reserva tu presupuesto</h2>
+          <h2 class="title u-w13" id="h-form" data-rise>Pedir presupuesto</h2>
           <p class="u-mt5 u-w42" data-rise style="--rise-delay:70ms">Empezamos con un diagnóstico gratuito de 30 minutos y te mando el presupuesto por escrito en 48 horas. Rellena esto y elige cómo prefieres mandarlo: el mensaje se escribe solo.</p>
 
           <form id="empresaForm" class="form u-mt8" data-rise>
@@ -346,11 +347,11 @@
 
 <aside class="quote-pop" id="quotePop" aria-label="Tu presupuesto" hidden>
   <div class="quote-pop-text">
-    <p class="quote-pop-title">Reserva tu presupuesto</p>
+    <p class="quote-pop-title">Pedir presupuesto</p>
     <p class="quote-pop-count" aria-live="polite"><span id="quoteCount">0 tareas</span> <span class="quote-pop-list" id="quoteList"></span></p>
   </div>
   <div class="quote-pop-actions">
-    <a class="btn btn-sm" href="#presupuesto" id="quoteGo">Reservar mi presupuesto</a>
+    <a class="btn btn-sm" href="#presupuesto" id="quoteGo">Pedir mi presupuesto</a>
     <button type="button" class="quote-pop-clear" id="quoteClear">Vaciar</button>
   </div>
 </aside>
@@ -363,7 +364,7 @@
         <h2>Hablamos</h2>
         <ul>
           <li><a href="mailto:fernando@rrhhsimple.com">fernando@rrhhsimple.com</a></li>
-          <li><a href="https://wa.me/34638292643" target="_blank" rel="noopener">638 292 643 · WhatsApp</a></li>
+          <li><a href="https://wa.me/34638292643" target="_blank" rel="noopener">WhatsApp: 638 292 643</a></li>
           <li><a href="reservar.html">Reservar consulta gratis</a></li>
         </ul>
       </div>
@@ -390,17 +391,17 @@
     </div>
     <div class="foot-base">
       <p>Este es un servicio de asesoramiento orientativo desde experiencia profesional en RRHH. No constituye asesoría jurídica vinculante ni sustituye la asistencia de un despacho de graduado/a social o de abogacía laboralista en caso de proceso judicial.</p>
-      <p>© 2026 RRHH Simple · Fernando de la Sota Escriche · Online desde Valencia, España</p>
+      <p>© 2026 RRHH Simple, Fernando de la Sota Escriche. Online desde Valencia, España</p>
     </div>
   </div>
 </footer>
 
 <script src="main.js?v=7"></script>
-<script src="empresas.js?v=3" defer></script>
-<script src="servicios.js?v=3" defer></script>
+<script src="empresas.js?v=4" defer></script>
+<script src="servicios.js?v=4" defer></script>
 <script src="vendor/lenis.min.js" defer></script>
-<script src="ui.js?v=4" defer></script>
+<script src="ui.js?v=5" defer></script>
 <script src="opiniones-config.js?v=3"></script>
-<script src="opiniones.js?v=4" defer></script>
+<script src="opiniones.js?v=6" defer></script>
 </body>
 </html>

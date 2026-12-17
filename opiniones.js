@@ -248,7 +248,7 @@
       var q = el('blockquote', 'op-text'); q.appendChild(el('p', null, o.texto));
       var meta = el('p', 'op-meta');
       meta.appendChild(el('strong', null, o.nombre));
-      var linea = [o.servicio, o.fecha ? MESES[o.fecha.getMonth()] + ' ' + o.fecha.getFullYear() : ''].filter(Boolean).join(' · ');
+      var linea = [o.servicio, o.fecha ? MESES[o.fecha.getMonth()] + ' ' + o.fecha.getFullYear() : ''].filter(Boolean).join(', ');
       if (linea) meta.appendChild(el('span', null, linea));
       li.appendChild(st); li.appendChild(q); li.appendChild(meta);
       ul.appendChild(li);

@@ -1,9 +1,9 @@
 /* ---------------------------------------------------------------
-   Cuadros de servicio que se abren (servicios.html y empresas.html).
+   Servicios con precio visible (servicios.html y empresas.html).
    Los precios salen de precios.js (window.PRECIOS) por data-key; el
-   data-price del HTML es solo respaldo, y es lo que usan las tarifas
-   de empresas, que no son un número cerrado. Sin este script todo se
-   ve: descripciones visibles y precio al pie de cada cuadro.
+   data-price del HTML es respaldo y es lo que usan las tarifas de
+   empresas. El precio y la descripción se ven sin clic ni hover;
+   el diálogo queda solo para el detalle y la acción.
    --------------------------------------------------------------- */
 (function () {
   var root = document.querySelector('.srv');
@@ -14,7 +14,7 @@
   var sheet = document.getElementById('srvSheet');
   var panel = sheet.querySelector('.srv-panel');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var EASE = 'cubic-bezier(0.23, 1, 0.32, 1)', RADIUS = 28, last = null, busy = false;
+  var EASE = 'cubic-bezier(0.23, 1, 0.32, 1)', RADIUS = 18, last = null, busy = false;
   var P = window.PRECIOS || {};
 
   /* El nombre de cada grupo se toma del filtro, así cada página define
@@ -30,19 +30,13 @@
     return (k && P[k]) ? P[k] + ' €' : t.getAttribute('data-price');
   }
 
-  /* Altura de la descripción -> cuánto sube el título al pasar el cursor */
-  function measure() {
-    tiles.forEach(function (t) {
-      var d = t.querySelector('.srv-desc'), ti = t.querySelector('.srv-title'), lift = d.offsetHeight + 16;
-      t.style.setProperty('--lift', lift + 'px');
-      t.style.setProperty('--need', (48 + 44 + 24 + ti.offsetHeight + lift + 8) + 'px');
-    });
-  }
+  /* Precio visible en cada cuadro, sin abrir la ficha. El HTML ya lo
+     trae escrito; aquí se actualiza desde precios.js cuando aplica. */
+  tiles.forEach(function (t) {
+    var visible = t.querySelector('.srv-price-visible');
+    if (visible) visible.textContent = priceOf(t);
+  });
   root.classList.add('is-ready');
-  measure();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(grid);
-  else window.addEventListener('resize', measure);
 
   /* Filtros: atenúan, no ocultan */
   chips.forEach(function (c) {

@@ -30,7 +30,7 @@
     var sel = elegidas(), n = sel.length;
 
     cuenta.textContent = texto(n);
-    lista.textContent = n ? '· ' + sel.slice(0, 2).join(', ') + (n > 2 ? ' y ' + (n - 2) + ' más' : '') : '';
+    lista.textContent = n ? sel.slice(0, 2).join(', ') + (n > 2 ? ' y ' + (n - 2) + ' más' : '') : '';
 
     if (resumen) {
       if (n) {
