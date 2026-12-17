@@ -1410,3 +1410,119 @@ html{
     opacity:1; transform:none; transition:none;
   }
 }
+
+/* ===========================================================================
+   v4.1 — correcciones de Fer (17-12-2026)
+   Vuelve el menú animado y la expansión de tarifas al pasar el cursor.
+   Fuera la serifa cursiva: titulares en Sora, grotesca contemporánea. Movimiento elegante tipo Apple: transform/opacity,
+   easing suave, respuesta inmediata y nada que pierda legibilidad.
+   =========================================================================== */
+@font-face{
+  font-family:'Sora'; font-style:normal; font-weight:500; font-display:swap;
+  src:url('https://cdn.jsdelivr.net/fontsource/fonts/sora@latest/latin-500-normal.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Sora'; font-style:normal; font-weight:600; font-display:swap;
+  src:url('https://cdn.jsdelivr.net/fontsource/fonts/sora@latest/latin-600-normal.woff2') format('woff2');
+}
+@font-face{
+  font-family:'Sora'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('https://cdn.jsdelivr.net/fontsource/fonts/sora@latest/latin-700-normal.woff2') format('woff2');
+}
+.v3{ --display-font:'Sora', 'Poppins', system-ui, sans-serif; }
+.v3 :is(h1,h2,h3,h4,.display,.title,.statement-text,.srv-title,.srv-price-visible,.srv-sheet-title,.srv-amount,.fact dt){
+  font-family:var(--display-font);
+}
+.v3 :is(h1,h2,.display,.title){ letter-spacing:-.04em; }
+.v3 .hero-title em,
+.v3.home .hero-title em,
+.v3 .title em,
+.v3 .display em{
+  font-family:var(--display-font); font-style:normal; font-weight:700;
+  letter-spacing:-.04em; color:var(--ink-2); font-size:1em;
+}
+.statement-text{ font-family:var(--display-font); font-weight:600; }
+
+/* Menú superior: resaltado que se desliza y relevo de texto al pasar.
+   La barra sigue sólida; el resaltado vive dentro de ella. */
+.v3 .nav-links{ position:relative; }
+.v3 .nav-hl{
+  position:absolute; z-index:0; left:0; top:50%;
+  height:42px; margin-top:-21px; width:0;
+  border-radius:10px; background:var(--paper-2);
+  opacity:0; pointer-events:none;
+  transition:transform 460ms var(--ease-soft), width 460ms var(--ease-soft), opacity 180ms ease;
+  will-change:transform,width;
+}
+.v3 .nav-links a{ position:relative; z-index:1; }
+.ui .v3 .nav-links a:not(.btn),
+.ui .v3 .nav-links a[aria-current="page"]{ background:transparent; }
+.v3 .nav-links a:not(.btn) .roll{
+  display:inline-block; overflow:hidden; vertical-align:middle;
+  height:1.3em; line-height:1.3em;
+}
+.v3 .nav-links a:not(.btn) .roll > span{
+  display:block; transition:transform 420ms var(--ease-soft);
+  will-change:transform;
+}
+.v3 .nav-links a:not(.btn) .roll > span + span{ color:var(--ink); font-weight:600; }
+@media (hover:hover) and (pointer:fine){
+  .v3 .nav-links a:not(.btn):hover{ background:transparent; }
+  .v3 .nav-links a:not(.btn):hover .roll > span{ transform:translateY(-100%); }
+}
+.v3 .nav-links a:not(.btn):focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
+.v3 .nav-links a:not(.btn):focus-visible .roll > span{ transform:translateY(-100%); }
+@media (max-width:1180px){
+  .v3 .nav-hl{ display:none; }
+  .v3 .nav-links a:not(.btn) .roll{ height:auto; line-height:inherit; overflow:visible; }
+  .v3 .nav-links a:not(.btn) .roll > span + span{ display:none; }
+  .v3 .nav-links a:not(.btn):focus-visible .roll > span{ transform:none; }
+}
+
+/* Tarifas: precio y descripción visibles desde el principio, y el cuadro
+   se amplía suavemente al pasar el cursor o al enfocarlo con teclado. */
+.srv-cell{ position:relative; }
+.srv-tile{
+  transform-origin:50% 50%;
+  transition:transform 520ms var(--ease-soft), box-shadow 520ms var(--ease-soft),
+    border-color 260ms ease, opacity 320ms var(--ease-out);
+  will-change:transform;
+}
+.srv-tile .srv-body,.srv-tile .srv-open{
+  transition:transform 520ms var(--ease-soft);
+}
+@media (hover:hover) and (pointer:fine) and (min-width:641px){
+  .srv-grid:hover .srv-tile:not(:hover):not(.is-dim){ opacity:.86; }
+  .srv-tile:is(:hover,:focus-visible){
+    transform:translateY(-5px) scale(1.028);
+    border-color:var(--ink);
+    box-shadow:0 24px 48px -28px rgba(26,26,26,.45);
+    z-index:2;
+  }
+  .srv-tile:is(:hover,:focus-visible) .srv-body{ transform:translateY(-3px); }
+  .srv-tile:is(:hover,:focus-visible) .srv-open{ transform:translateY(-2px); }
+  .srv-tile:active{ transform:translateY(-2px) scale(1.012); }
+}
+
+/* Fluidez general: respuesta inmediata en controles, sin adornos nuevos */
+@media (hover:hover) and (pointer:fine){
+  .v3 .btn{ transition:transform 320ms var(--ease-soft), background-color 220ms ease, color 220ms ease; }
+  .v3 .btn:hover{ transform:translateY(-1px); }
+  .v3 .btn:active{ transform:translateY(0) scale(.985); }
+  .v3 .svc-card,.v3 .op-card,.v3 .guide-step{
+    transition:transform 520ms var(--ease-soft), border-color 260ms ease;
+  }
+  .v3 .svc-card:hover,.v3 .op-card:hover,.v3 .guide-step:hover{ transform:translateY(-3px); }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .v3 .nav-hl,.v3 .nav-links a .roll > span,.srv-tile,.srv-tile .srv-body,.srv-tile .srv-open,
+  .v3 .btn,.v3 .svc-card,.v3 .op-card,.v3 .guide-step{ transition:none; }
+  .v3 .nav-links a:not(.btn):hover .roll > span,
+  .v3 .nav-links a:not(.btn):focus-visible .roll > span,
+  .srv-tile:is(:hover,:focus-visible),
+  .srv-tile:is(:hover,:focus-visible) .srv-body,
+  .srv-tile:is(:hover,:focus-visible) .srv-open,
+  .v3 .btn:hover,.v3 .svc-card:hover,.v3 .op-card:hover,.v3 .guide-step:hover{ transform:none; }
+  .srv-grid:hover .srv-tile:not(:hover){ opacity:1; }
+}

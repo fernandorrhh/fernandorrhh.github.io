@@ -110,6 +110,49 @@
     } else { start(); }
   });
 
+
+  /* ---------------------------------------------------------------
+     Menú superior: resaltado deslizante + relevo de texto.
+     Restaurado a petición de Fer, adaptado a la barra sólida actual.
+     En móvil desplegable no se monta el resaltado; con teclado el
+     foco mueve el resaltado y el contorno sigue visible en CSS.
+     --------------------------------------------------------------- */
+  var links = document.querySelector('.v3 .nav-links');
+  if (links) {
+    var hl = document.createElement('span');
+    hl.className = 'nav-hl';
+    hl.setAttribute('aria-hidden', 'true');
+    links.insertBefore(hl, links.firstChild);
+    var items = Array.prototype.slice.call(links.querySelectorAll('a:not(.btn)'));
+    items.forEach(function (a) {
+      var t = a.textContent.trim();
+      a.setAttribute('aria-label', t);
+      a.innerHTML = '<span class="roll" aria-hidden="true"><span>' + t + '</span><span>' + t + '</span></span>';
+    });
+    var current = links.querySelector('a[aria-current="page"]');
+    var desktopMQ = window.matchMedia('(min-width: 1181px)');
+    function moveTo(a, show) {
+      if (!a || !desktopMQ.matches) { hl.style.opacity = 0; return; }
+      hl.style.width = a.offsetWidth + 'px';
+      hl.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+      hl.style.opacity = show ? 1 : 0;
+    }
+    hl.style.transition = 'none';
+    moveTo(current, !!current);
+    requestAnimationFrame(function () { hl.style.transition = ''; });
+    items.forEach(function (a) {
+      a.addEventListener('mouseenter', function () { moveTo(a, true); });
+      a.addEventListener('focus', function () { moveTo(a, true); });
+    });
+    links.addEventListener('mouseleave', function () { moveTo(current, !!current); });
+    links.addEventListener('focusout', function (e) {
+      if (!links.contains(e.relatedTarget)) moveTo(current, !!current);
+    });
+    window.addEventListener('resize', function () { moveTo(current, !!current); });
+    if (desktopMQ.addEventListener) desktopMQ.addEventListener('change', function () { moveTo(current, !!current); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveTo(current, !!current); });
+  }
+
   /* ---------------------------------------------------------------
      Fotos: aparecen suavemente al entrar en pantalla
      --------------------------------------------------------------- */
